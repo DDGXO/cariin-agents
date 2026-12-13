@@ -103,6 +103,35 @@ rendered page, so `eval` and `screenshot` fail there with an explicit
 error instead of pretending to work. Start `cariin-linux`, open the page
 without `--headless`, then run them.
 
+## Watch a video (GUI)
+
+```sh
+cariin-cli watch https://example.com/video-page --frames 8 --interval 3 --out watch-frames
+cariin-cli watch --frames 6 --interval 2
+```
+
+`watch` is how an agent watches a video: it opens the page in the GUI
+window (or uses the active page when no URL is given), plays the video,
+and saves PNG frames at the interval into the out folder. Look at the
+frames one by one, in order, to follow what happens on screen. It also
+pulls the caption track and writes a timestamped `transcript.txt` in
+the same folder; read that for what is said. The reply is JSON with the
+frame paths, URL, title, duration, transcript path, and a
+`transcript_status` line.
+
+When the page has no caption track, `watch` tries subtitles or audio
+through `yt-dlp` and `ffmpeg` when they are installed, and transcribes
+locally only when a whisper.cpp binary and `WHISPER_MODEL` are present.
+Otherwise it saves the audio when it can and says plainly that no
+transcript is available. It never invents one.
+
+Limits: `watch` needs the GUI window, because headless mode cannot play
+or render video. The one headless exception is a direct media URL
+(`.mp4`, `.webm`, and similar) with `ffmpeg` installed, where frames
+are extracted from the file itself. Frames are still images at an
+interval, not motion, so fast action between frames can be missed;
+shorten `--interval` and raise `--frames` when detail matters.
+
 ## Inspect and extract
 
 - `links`, `images`, `meta` for page structure

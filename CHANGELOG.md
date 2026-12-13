@@ -3,6 +3,13 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.3.0] - 2026-12-13
+
+### Added
+- Skill and README document `watch`: play a video in the GUI, look at
+  PNG frames one by one, read the timestamped caption transcript,
+  with the headless and no-caption limits stated plainly.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

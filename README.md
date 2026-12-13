@@ -142,7 +142,7 @@ cariin-cli --headless text
 | Read | `page`, `snapshot -i`, `snapshot -c`, `text`, `read`, `markdown`, `readable`, `outline` |
 | Inspect | `links`, `images`, `meta`, `find`, `get`, `table --csv`, `table --json`, `feed`, `sitemap` |
 | Forms | `fill`, `submit`, `cookies`, `bookmark` |
-| GUI only | `eval <js>`, `screenshot [path]` |
+| GUI only | `eval <js>`, `screenshot [path]`, `watch [url]` |
 | Files | `save`, `save-text`, `download`, `headers` |
 | Sessions | `--session <name>`, `state save`, `state load`, `kill` |
 | Checks | `assert`, `wait`, `timing`, `doctor`, `batch` |
@@ -152,6 +152,16 @@ cariin-cli --headless text
 result, and `screenshot [path]` saves a PNG of the visible GUI page.
 Both are GUI only: headless mode has no JavaScript engine and no rendered
 page, so they fail there with an explicit error.
+
+`watch [url] [--frames N] [--interval secs] [--out folder]` is how an
+agent watches a video: it plays the video in the GUI window, saves PNG
+frames at the interval for the agent to look at one by one, and writes
+the caption track as a timestamped `transcript.txt` to read for what is
+said. No URL watches the active page. Without a caption track it falls
+back to `yt-dlp`/`ffmpeg` audio and local whisper.cpp transcription
+when available, and otherwise reports plainly that no transcript is
+available. Headless `watch` only works for a direct media URL with
+`ffmpeg` installed.
 
 Every page prints numbered refs like `@p7`. Agents act on refs, never on
 guessed selectors. `kill` ends the headless session from the CLI itself, so
