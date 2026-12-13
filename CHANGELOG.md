@@ -3,6 +3,12 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.1.4] - 2026-12-13
+
+### Fixed
+- Skill states GUI click returns the destination URL and title after
+  loading, so no extra wait is needed before reading the page.
+
 ## [0.1.3] - 2026-12-13
 
 ### Fixed

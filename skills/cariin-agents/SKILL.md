@@ -58,8 +58,10 @@ refs from `snapshot`. In headless mode there is no window, so only
 `@p` refs exist. After any navigation, take a fresh `page` before
 clicking, in either mode.
 
-GUI `open` and `click` wait until the page has loaded before
-returning, and GUI read commands (`text`, `links`, `images`, `meta`,
+GUI `open` and `click` wait until the destination page has loaded
+before returning its URL and title, so `page` right after a click
+already shows the destination and needs no extra wait. GUI read
+commands (`text`, `links`, `images`, `meta`,
 `find`, `get`, `stats`, `outline`, `read`, `markdown`, `readable`)
 always read the page in the window, never an old headless session.
 
