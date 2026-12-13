@@ -3,6 +3,14 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.1.2] - 2026-12-13
+
+### Added
+
+- Platform status note at the top of the README: the GUI is Linux only
+  today, Windows has no GUI yet and is still waiting, and agents with a
+  Linux sandbox can use headless mode now from inside the sandbox.
+
 ## [0.1.1] - 2026-12-13
 
 ### Changed

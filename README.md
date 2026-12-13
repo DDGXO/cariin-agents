@@ -14,6 +14,20 @@
 
 </div>
 
+> [!IMPORTANT]
+> **Windows does not have a GUI yet, so Windows is still waiting.**
+>
+> The GUI browser, `cariin-linux`, currently runs on Linux only. There is
+> no Windows GUI release at this time, and Windows users who want the
+> watch-it-live experience need to wait for the Windows release.
+>
+> Headless mode is ready today on Linux, including inside a Linux sandbox.
+> If your agent runs on Windows but has access to a Linux sandbox, it can
+> use headless mode right now from inside that sandbox: install Cariin
+> Agents there and run `cariin-cli --headless` as documented below, no
+> display or virtual screen required. Agents and users on Windows without
+> a Linux sandbox should wait for the Windows release.
+
 > [!NOTE]
 > Cariin Agents is not a browser engine. It is the agent layer on top of
 > Cariin: a small CLI that lets an agent drive a real browser window when a
