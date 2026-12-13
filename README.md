@@ -6,8 +6,8 @@
 
 **One CLI for agents. Two ways to browse: watch it live, or run it featherlight.**
 
-[![cariin-cli](https://img.shields.io/badge/cariin--cli-v0.2.3-0B0A0F)](#install)
-[![cariin-linux](https://img.shields.io/badge/cariin--linux-v0.0.5-0B0A0F)](#install)
+[![cariin-cli](https://img.shields.io/badge/cariin--cli-v0.4.0-0B0A0F)](#install)
+[![cariin-linux](https://img.shields.io/badge/cariin--linux-v0.2.1-0B0A0F)](#install)
 [![license](https://img.shields.io/badge/license-MIT-0B0A0F)](LICENSE)
 
 [Install](#install) · [Quick start](#quick-start) · [Commands](#commands) · [Skills](#skills)
