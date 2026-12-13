@@ -3,6 +3,12 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.4.1] - 2026-12-13
+
+### Changed
+- Skill and README document the agent cursor as off by default,
+  shown only with `--cursor` or `CARIIN_AGENT_CURSOR=1`.
+
 ## [0.4.0] - 2026-12-13
 
 ### Added
