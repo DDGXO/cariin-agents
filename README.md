@@ -1,0 +1,158 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Cariin Agents" width="160" />
+
+# Cariin Agents
+
+**One CLI for agents. Two ways to browse: watch it live, or run it featherlight.**
+
+[![cariin-cli](https://img.shields.io/badge/cariin--cli-v0.2.3-0B0A0F)](#install)
+[![cariin-linux](https://img.shields.io/badge/cariin--linux-v0.0.5-0B0A0F)](#install)
+[![license](https://img.shields.io/badge/license-MIT-0B0A0F)](LICENSE)
+
+[Install](#install) · [Quick start](#quick-start) · [Commands](#commands) · [Skills](#skills)
+
+</div>
+
+> [!NOTE]
+> Cariin Agents is not a browser engine. It is the agent layer on top of
+> Cariin: a small CLI that lets an agent drive a real browser window when a
+> human wants to watch, or browse headless when nobody needs to see it.
+
+## Two modes, one CLI
+
+| | GUI mode | Headless mode |
+|---|---|---|
+| What runs | `cariin-linux` window + `cariin-cli` | `cariin-cli --headless` only |
+| Human sees it | Yes, live | No window at all |
+| Memory | About 480 MB total | About 16 MB |
+| JavaScript pages | Full rendering | Static fetch and parse |
+| Best for | Login flows, visual checks, demos | Reading, searching, scraping, CI |
+
+The agent picks per task. Same commands, same `@ref` snapshots, same output
+shape in both modes.
+
+## Why
+
+Most agent browsing stacks ship a full browser and pay for it on every run:
+hundreds of megabytes of RAM, a large download, a daemon that never sleeps.
+Cariin Agents splits the job:
+
+- **Headless is the default.** Fetch, parse, snapshot, click through links,
+  fill forms, read articles. About 16 MB of RAM, a binary under 1 MB, no
+  daemon, no display server, no virtual screen.
+- **GUI is one flag away.** When a person should see what the agent is
+  doing, the same CLI talks to a running Cariin window over a local socket
+  and every action happens on screen.
+
+## Install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/DDGXO/cariin-agents/main/install.sh | bash
+```
+
+Everything installs into one place, `~/.dgxo/cariin`, nothing scattered
+across your home directory. The installer creates `~/.dgxo` first when it
+does not exist yet, downloads the latest `cariin-cli` and `cariin-linux`
+release binaries, copies the skill, assets, examples, and docs, then runs
+`cariin-cli doctor` to verify. If the release repositories are private in
+your environment, export `GH_TOKEN` first and the installer will use it.
+
+```text
+~/.dgxo/cariin/
+  bin/cariin-cli
+  bin/cariin-linux
+  skills/cariin-agents/SKILL.md
+  assets/logo.png
+  examples/
+  README.md  AGENTS.md  llms.txt  mcp.json  LICENSE  CHANGELOG.md
+```
+
+The installer never edits your shell config. To run the binaries by name,
+add the bin directory to your `PATH` yourself:
+
+```sh
+export PATH="$HOME/.dgxo/cariin/bin:$PATH"
+```
+
+Manual install:
+
+```sh
+# from the release pages of DDGXO/cariin-cli and DDGXO/cariin-linux
+mkdir -p ~/.dgxo/cariin/bin
+install -m 755 cariin-cli-linux-x86_64 ~/.dgxo/cariin/bin/cariin-cli
+install -m 755 cariin-linux-x86_64 ~/.dgxo/cariin/bin/cariin-linux
+~/.dgxo/cariin/bin/cariin-cli doctor
+```
+
+## Quick start
+
+Headless, nothing to watch:
+
+```sh
+cariin-cli --headless open https://example.com
+cariin-cli --headless page
+cariin-cli --headless click @p7
+cariin-cli --headless read https://example.com
+cariin-cli --headless kill
+```
+
+GUI, human watching: start `cariin-linux`, then drop the flag.
+
+```sh
+cariin-linux &
+cariin-cli open https://example.com
+cariin-cli snapshot -i
+cariin-cli click @p3
+```
+
+Search and follow a result:
+
+```sh
+cariin-cli --headless search rust programming
+cariin-cli --headless click @p8
+cariin-cli --headless text
+```
+
+## Commands
+
+| Area | Commands |
+|---|---|
+| Navigate | `open`, `click @ref`, `back`, `forward`, `reload`, `history`, `search` |
+| Read | `page`, `snapshot -i`, `snapshot -c`, `text`, `read`, `markdown`, `readable`, `outline` |
+| Inspect | `links`, `images`, `meta`, `find`, `get`, `table --csv`, `table --json`, `feed`, `sitemap` |
+| Forms | `fill`, `submit`, `cookies`, `bookmark` |
+| Files | `save`, `save-text`, `download`, `headers` |
+| Sessions | `--session <name>`, `state save`, `state load`, `kill` |
+| Checks | `assert`, `wait`, `timing`, `doctor`, `batch` |
+| Options | `--json`, `--ua`, `--proxy`, `--retry`, `--allowed-domains`, `--max-output` |
+
+Every page prints numbered refs like `@p7`. Agents act on refs, never on
+guessed selectors. `kill` ends the headless session from the CLI itself, so
+an agent can always clean up after itself.
+
+## Skills
+
+Agent skill instructions live in
+[`skills/cariin-agents/SKILL.md`](skills/cariin-agents/SKILL.md): when to
+pick GUI or headless, the snapshot and ref workflow, form handling, session
+hygiene, and cleanup. Point your agent framework at that folder, or copy the
+file into your own skills directory.
+
+Examples are in [`examples/`](examples/), and an MCP client configuration
+example is in [`mcp.json`](mcp.json).
+
+## Assets and Trademark
+
+The Cariin Agents name and logo are DGXO brand assets and are not covered by
+the MIT license below.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+<div align="center">
+
+**Cariin Agents** by DGXO
+
+</div>

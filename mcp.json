@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "cariin-agents": {
+      "args": [
+        "mcp"
+      ],
+      "command": "~/.dgxo/cariin/bin/cariin-cli",
+      "env": {
+        "CARIIN_MODE": "headless"
+      }
+    }
+  }
+}

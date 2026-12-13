@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to Cariin Agents are documented here.
+Format follows Keep a Changelog.
+
+## [0.1.1] - 2026-12-13
+
+### Changed
+
+- Install root moved to `~/.dgxo/cariin`: binaries in
+  `~/.dgxo/cariin/bin`, skill in `~/.dgxo/cariin/skills`, assets,
+  examples, and docs alongside. The installer creates `~/.dgxo` when it
+  does not exist, never installs into `~/.local/bin`, and prints the
+  `PATH` line instead of editing shell config.
+- README, skill, examples, MCP config, `AGENTS.md`, and `llms.txt` updated
+  to the new location.
+
+## [0.1.0] - 2026-12-13
+
+### Added
+
+- README with GUI and headless mode comparison, install, quick start, and
+  the full command table.
+- Agent skill at `skills/cariin-agents/SKILL.md`.
+- `install.sh` downloading the latest cariin-cli and cariin-linux release
+  binaries into `~/.local/bin`, with `GH_TOKEN` support for private
+  repositories.
+- Runnable examples for headless reading, search, forms, and GUI mode.
+- MCP client configuration example, `AGENTS.md`, and `llms.txt`.
+- Cariin Agents logo.

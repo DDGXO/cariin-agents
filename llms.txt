@@ -1,0 +1,25 @@
+# Cariin Agents
+
+> One CLI for agents. Two ways to browse: a visible Cariin window a human
+> can watch, or headless browsing at about 16 MB of RAM with no window, no
+> daemon, and a binary under 1 MB.
+
+## Install
+
+- Everything installs under `~/.dgxo/cariin`: binaries in
+  `~/.dgxo/cariin/bin`, skill in `~/.dgxo/cariin/skills`, assets and
+  examples alongside. Add `~/.dgxo/cariin/bin` to `PATH` to run by name.
+
+## Modes
+
+- Headless: `cariin-cli --headless open <url>`, then `page`, `click @ref`,
+  `text`, `read`, `search`, `fill`, `submit`, and `kill` to end the session.
+- GUI: start `cariin-linux`, then run `cariin-cli` without `--headless`;
+  the same commands drive the visible window.
+
+## Docs
+
+- README: install, quick start, command table
+- skills/cariin-agents/SKILL.md: agent workflow, ref rules, session hygiene
+- examples/: runnable shell examples for both modes
+- mcp.json: MCP client configuration example
