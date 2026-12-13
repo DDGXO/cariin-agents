@@ -155,7 +155,10 @@ cariin-cli --headless download https://example.com/file.zip
   `click --cursor @pN`) or set `CARIIN_AGENT_CURSOR=1` to show
   the amber Agent cursor gliding to the target before the click
   fires, so a human can follow along. `--no-cursor` forces it
-  off. It never takes the user's own clicks.
+  off. It never takes the user's own clicks, and trusted agent
+  clicks never move the user's real pointer; the mouse event
+  exists only inside the webview. Without any flag, the GUI
+  Settings Agent Cursor toggle decides.
 - Agent tab: `open --agent <url>` opens a separate tab labeled
   Agent beside the user's tab. Agent page, click, eval, and
   screenshot act on that tab; the user's tab stays untouched.
@@ -170,6 +173,10 @@ cariin-cli --headless download https://example.com/file.zip
   folder like the passwords themselves.
 - `monitor` checks a page periodically and reports whether it
   changed, with a brief added/removed diff.
+- GUI Settings has an Agent section matching these commands:
+  Vault add/remove (passwords never shown), Record, Monitor,
+  and the Agent Cursor toggle, all on the same
+  `~/.dgxo/cariin` data.
 - `--compact` dedupes repeated lines and drops boilerplate on
   read/page/text, to save tokens.
 - `download` prints the file sha256 and size, and scans with

@@ -3,6 +3,14 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.4.2] - 2026-12-13
+
+### Changed
+- Skill documents the GUI Settings Agent section (Vault,
+  Record, Monitor, Agent Cursor toggle) matching the CLI,
+  the cursor toggle fallback, and that trusted agent clicks
+  never move the user's real pointer.
+
 ## [0.4.1] - 2026-12-13
 
 ### Changed
