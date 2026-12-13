@@ -142,10 +142,16 @@ cariin-cli --headless text
 | Read | `page`, `snapshot -i`, `snapshot -c`, `text`, `read`, `markdown`, `readable`, `outline` |
 | Inspect | `links`, `images`, `meta`, `find`, `get`, `table --csv`, `table --json`, `feed`, `sitemap` |
 | Forms | `fill`, `submit`, `cookies`, `bookmark` |
+| GUI only | `eval <js>`, `screenshot [path]` |
 | Files | `save`, `save-text`, `download`, `headers` |
 | Sessions | `--session <name>`, `state save`, `state load`, `kill` |
 | Checks | `assert`, `wait`, `timing`, `doctor`, `batch` |
 | Options | `--json`, `--ua`, `--proxy`, `--retry`, `--allowed-domains`, `--max-output` |
+
+`eval <js>` runs JavaScript in the active GUI page and prints the JSON
+result, and `screenshot [path]` saves a PNG of the visible GUI page.
+Both are GUI only: headless mode has no JavaScript engine and no rendered
+page, so they fail there with an explicit error.
 
 Every page prints numbered refs like `@p7`. Agents act on refs, never on
 guessed selectors. `kill` ends the headless session from the CLI itself, so

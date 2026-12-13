@@ -86,6 +86,23 @@ cariin-cli --headless submit
 Cookies persist in the session. Use `--session <name>` to isolate logins,
 and `state save <file>` / `state load <file>` to reuse a logged-in state.
 
+## JavaScript and screenshots (GUI only)
+
+```sh
+cariin-cli eval "document.title"
+cariin-cli screenshot page.png
+```
+
+`eval <js>` runs JavaScript in the active GUI page and prints the result
+as JSON, for example `{"ok":true,"result":"Example Domain"}`.
+`screenshot [path]` saves a PNG of the visible GUI page (default
+`screenshot.png`) and prints the path, width, height, and byte size.
+
+Both need the GUI window: headless mode has no JavaScript engine and no
+rendered page, so `eval` and `screenshot` fail there with an explicit
+error instead of pretending to work. Start `cariin-linux`, open the page
+without `--headless`, then run them.
+
 ## Inspect and extract
 
 - `links`, `images`, `meta` for page structure

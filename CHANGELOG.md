@@ -3,6 +3,12 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.2.0] - 2026-12-13
+
+### Added
+- Skill and README document `eval <js>` and `screenshot [path]`, both
+  GUI only, with the headless limits stated plainly.
+
 ## [0.1.4] - 2026-12-13
 
 ### Fixed
