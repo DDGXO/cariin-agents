@@ -3,6 +3,11 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.1.3] - 2026-12-13
+
+### Fixed
+- Skill and README explain @e window controls versus @p page content refs.
+
 ## [0.1.2] - 2026-12-13
 
 ### Added

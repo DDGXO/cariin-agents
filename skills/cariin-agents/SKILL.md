@@ -39,6 +39,30 @@ GUI mode instead of retrying headless.
 Refs are only valid for the page they came from. After any navigation,
 take a fresh `page` or `snapshot` before clicking.
 
+## Two kinds of refs in GUI mode
+
+GUI mode has two separate ref spaces. Do not mix them up:
+
+- `@e1`, `@e2`, ... are **window controls**: tabs, essentials, and the
+  browser buttons (Shield, Star, Note, Ask, Split, sidebar, Browse,
+  Work). `snapshot` and `snapshot -i` in GUI mode list these. Clicking
+  an `@e` ref acts on the Cariin window itself, never on page content.
+- `@p1`, `@p2`, ... are **page content**: headings, text, links,
+  buttons, inputs, and images inside the web page. `page`, `links`,
+  and `images` list these, with the same numbering in every command,
+  so a ref from `links` clicks the same element in `click @pN`.
+
+Rule of thumb: reading or acting on the web page means `@p` refs from
+`page`/`links`; switching tabs or pressing browser buttons means `@e`
+refs from `snapshot`. In headless mode there is no window, so only
+`@p` refs exist. After any navigation, take a fresh `page` before
+clicking, in either mode.
+
+GUI `open` and `click` wait until the page has loaded before
+returning, and GUI read commands (`text`, `links`, `images`, `meta`,
+`find`, `get`, `stats`, `outline`, `read`, `markdown`, `readable`)
+always read the page in the window, never an old headless session.
+
 ## Search
 
 ```sh

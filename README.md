@@ -33,6 +33,12 @@
 > Cariin: a small CLI that lets an agent drive a real browser window when a
 > human wants to watch, or browse headless when nobody needs to see it.
 
+
+> Refs in GUI mode come in two kinds: `@e` refs are window controls
+> (tabs and browser buttons, listed by `snapshot`), `@p` refs are page
+> content (listed by `page` and `links`, same numbering everywhere).
+> Headless mode only has `@p` refs.
+
 ## Two modes, one CLI
 
 | | GUI mode | Headless mode |
