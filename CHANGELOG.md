@@ -3,6 +3,13 @@
 All notable changes to Cariin Agents are documented here.
 Format follows Keep a Changelog.
 
+## [0.4.0] - 2026-12-13
+
+### Added
+- Skill and README document the agent cursor, `record`, PDF
+  reading, `vault`, `monitor`, `--compact`, the separate Agent
+  tab (`open --agent`), and download hash plus virus scan.
+
 ## [0.3.1] - 2026-12-13
 
 ### Changed

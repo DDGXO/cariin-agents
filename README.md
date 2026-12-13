@@ -6,8 +6,8 @@
 
 **One CLI for agents. Two ways to browse: watch it live, or run it featherlight.**
 
-[![cariin-cli](https://img.shields.io/badge/cariin--cli-v0.4.0-0B0A0F)](#install)
-[![cariin-linux](https://img.shields.io/badge/cariin--linux-v0.2.1-0B0A0F)](#install)
+[![cariin-cli](https://img.shields.io/badge/cariin--cli-v0.5.0-0B0A0F)](#install)
+[![cariin-linux](https://img.shields.io/badge/cariin--linux-v0.3.0-0B0A0F)](#install)
 [![license](https://img.shields.io/badge/license-MIT-0B0A0F)](LICENSE)
 
 [Install](#install) · [Quick start](#quick-start) · [Commands](#commands) · [Skills](#skills)
@@ -166,6 +166,42 @@ available. Headless `watch` only works for a direct media URL with
 Every page prints numbered refs like `@p7`. Agents act on refs, never on
 guessed selectors. `kill` ends the headless session from the CLI itself, so
 an agent can always clean up after itself.
+
+## Agent extras
+
+```sh
+cariin-cli open --agent https://example.com
+cariin-cli record --seconds 5 --interval 1 --out session.mp4
+cariin-cli --headless read https://example.com/paper.pdf
+cariin-cli vault set example alice
+cariin-cli vault list
+cariin-cli vault fill example
+cariin-cli --headless monitor https://example.com --interval 30 --count 10
+cariin-cli --headless --compact read https://example.com
+cariin-cli --headless download https://example.com/file.zip
+```
+
+- Agent cursor: in GUI mode an amber Agent cursor glides to the
+  target before an agent click fires, so a human can follow along.
+  It never takes the user's own clicks.
+- Agent tab: `open --agent <url>` opens a separate tab labeled
+  Agent beside the user's tab. Agent page, click, eval, and
+  screenshot act on that tab; the user's tab stays untouched.
+- `record` captures GUI frames and combines them into a video or
+  gif with ffmpeg when present; without ffmpeg it leaves the frame
+  folder and says so. GUI only.
+- `read` handles PDF and local files: pdftotext when present, else
+  a plain fallback extractor whose limits are stated in the reply.
+- `vault` keeps logins in `~/.dgxo/cariin` and `vault fill` fills
+  the login form without printing the password. The vault is local
+  encryption tied to a key file in the same folder; protect that
+  folder like the passwords themselves.
+- `monitor` checks a page periodically and reports whether it
+  changed, with a brief added/removed diff.
+- `--compact` dedupes repeated lines and drops boilerplate on
+  read/page/text, to save tokens.
+- `download` prints the file sha256 and size, and scans with
+  clamav when present, saying plainly when it is not installed.
 
 ## Skills
 
